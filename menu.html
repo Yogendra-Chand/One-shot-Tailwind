@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles/output.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js" defer></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js" defer></script>
+</head>
+<body class="font-domine">
+   <header class="sticky top-0 z-20  bg-purple-100 text-purple-800 w-full h-12 md:h-auto dark:bg-slate-800 shadow-md dark:shadow-zinc-700">
+        <div class="flex flex-row justify-between md:items-end px-5 md:px-100 py-2">
+            <div class="md:hidden">
+                
+                <ion-icon name="menu-outline"></ion-con>
+            </div>
+            <div class="relative" >
+                <a href="index.html">
+                    <div class="absolute top-0 z-10 h-16 w-16 md:h-24 md:w-24 rounded-full outline-4 outline-dotted outline-purple-700 animate-rotating duration-500 ease-out hover:animate-none cursor-pointer">
+                    </div>
+                    <img src="./images/logo.png" class="h-16 w-24 md:h-24 md:24 z-20" alt="logo" srcset="">
+                </a>
+            </div>
+            <div class="flex items-start md:items-center">
+                <div class="hidden md:grid grid-cols-6 gap-x-10 grow items-stretch place-content-center justify-items-center px-5 max-w-7xl dark:text-white ">
+                    <a href="index.html">
+                        <div >
+                            Home
+                        </div>
+                    </a>
+                    <a href="menu.html">
+                        <div class="border-b-4 border-purple-400">
+                            Menus
+                        </div>
+                    </a>
+                    <a href="gallery.html">
+                        <div>
+                            Gallery
+                        </div>
+                    </a>
+                    <a href="blogs.html" >
+                        <div>
+                            Blogs
+                        </div>
+                    </a>
+                    <a href="faq.html">
+                        <div  >
+                            Faq
+                        </div>
+                    </a>
+                    <a href="contact.html">
+                        <div>
+                            Contacts
+                        </div>
+                    </a>
+
+                </div>
+                <div class="w-5 h-5">
+                    <div id="light" class=" cursor-pointer place-self-center dark:text-white" title="Normal Mode" onclick="changeTheme('light')">
+                        <ion-icon name="sunny-outline"></ion-icon>
+                    </div>
+                    <div id="dark" class="hidden cursor-pointer place-self-center" title="Dark mode" onclick="changeTheme('dark')">
+                        <ion-icon name="moon"></ion-icon>
+                    </div>
+                </div>
+            </div>
+        </div>
+   </header>
+    <div class="max-w-2xl mx-auto py-16 px-8 dark:bg-slate-600">
+        <h1 class="text-4xl font-bold mb-8 text-center dark:text-white">Our Menu</h1>
+  <div class="bg-white shadow-md rounded-lg overflow-hidden">
+    <div class="bg-green-600 text-white py-4 px-6 text-center">
+      <h1 class="text-2xl font-semibold">Le Petit Bistro</h1>
+      <p class="text-sm">Fine French Cuisine</p>
+    </div>
+    <div class="py-8 px-6">
+      <h2 class="text-xl font-semibold mb-4">Appetizers</h2>
+      <ul class="mb-8">
+        <li class="flex justify-between mb-2">
+          <span class="font-semibold">Escargots à la Bourguignonne</span>
+          <span class="text-gray-600">$12</span>
+        </li>
+        <li class="flex justify-between mb-2">
+          <span class="font-semibold">Soupe à l'Oignon Gratinée</span>
+          <span class="text-gray-600">$8</span>
+        </li>
+        <li class="flex justify-between mb-2">
+          <span class="font-semibold">Tartine aux Champignons</span>
+          <span class="text-gray-600">$10</span>
+        </li>
+      </ul>
+      <h2 class="text-xl font-semibold mb-4">Main Courses</h2>
+      <ul class="mb-8">
+        <li class="flex justify-between mb-2">
+          <span class="font-semibold">Coq au Vin</span>
+          <span class="text-gray-600">$22</span>
+        </li>
+        <li class="flex justify-between mb-2">
+          <span class="font-semibold">Boeuf Bourguignon</span>
+          <span class="text-gray-600">$26</span>
+        </li>
+        <li class="flex justify-between mb-2">
+          <span class="font-semibold">Truite Amandine</span>
+          <span class="text-gray-600">$24</span>
+        </li>
+      </ul>
+      <h2 class="text-xl font-semibold mb-4">Desserts</h2>
+      <ul>
+        <li class="flex justify-between mb-2">
+          <span class="font-semibold">Crème Brûlée</span>
+          <span class="text-gray-600">$8</span>
+        </li>
+        <li class="flex justify-between mb-2">
+          <span class="font-semibold">Tarte aux Pommes</span>
+          <span class="text-gray-600">$7</span>
+        </li>
+        <li class="flex justify-between mb-2">
+          <span class="font-semibold">Mousse au Chocolat</span>
+          <span class="text-gray-600">$9</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+ <script>
+        let lightIcon = document.getElementById('light')
+        let darkIcon = document.getElementById('dark')
+        changeTheme(localStorage.theme)
+        function changeTheme(theme){
+            if(theme === "light"){
+                document.documentElement.classList.remove('dark')
+                lightIcon.classList.add('hidden')
+                darkIcon.classList.remove('hidden')
+            }else if(theme === 'dark'){
+                document.documentElement.classList.add('dark')
+                lightIcon.classList.remove('hidden')
+                darkIcon.classList.add('hidden')
+            }
+            localStorage.setItem('theme', theme)
+        }
+   </script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=5, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles/output.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- link for google fonts -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&display=swap" rel="stylesheet">
+
+<!-- link for icons -->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js" defer></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js" defer></script>
+</head>
+<body class="font-domine">
+  <header class="sticky top-0 z-20 bg-purple-100 text-purple-100 w-full h-12 md:h-auto dark:bg-slate-500 shadow-md dark:shadow-zinc-700">
+    <div class=" flex flex-row justify-between md:items-end px-5 md:px-100 py-2">
+         <div class="md:hidden ">
+<ion-icon name="menu-outline"></ion-icon>
+         </div>
+         <div class="relative">
+            <a href="index.html">
+                <div class="absolute top-0 h-16 w-16 md:h-24 md:w-24 rounded-full outline-4 outline-dotted outline-purple-700 animate-rotating duration-500 ease-out
+                hover:animate-none cursor-pointer
+                ">
+                
+                </div >
+                    <img src="./images/logo.png" class="h-16 w-16 md:h-24  md:w-24" alt="logo">
+            </a>
+         </div>
+         <div class="flex items-start md:items-center">
+            <div class="hidden md:grid grid-cols-6 gap-x-10 grow text-black items-stretch place-content-center justify-items-center
+            px-5 max-w-7xl
+            ">
+                <a href="index.html">
+                    <div>
+                        Home
+                    </div>
+                </a>
+                 <a href="menu.html">
+                    <div>
+                        Menu
+                    </div>
+                </a>
+                 <a href="gallary.html">
+                    <div  class="border-b-4 border-purple-400">
+                        Gallary
+                    </div>
+                </a>
+                 <a href="blogs.html">
+                    <div>
+                        Blogs
+                    </div>
+                </a>
+                 <a href="faq.html">
+                    <div>
+                        faq
+                    </div>
+                </a>
+                 <a href="contact.html">
+                    <div>
+               Contact
+                    </div>
+
+                </a>
+            </div>
+            <div class=" w-5 h-5 text-black">
+                <div id="light" class="  cursor-pointer place-self-center" title="normal mode" onclick="changeTheme('light')">
+
+                
+                <ion-icon name="sunny-outline"></ion-icon>
+               </div>
+     <!-- Moon icon -->
+           <div id="dark"class="hidden cursor-pointer place-self-center "title="dark mode"onclick="changeTheme('dark')">
+
+
+             <ion-icon name="moon"></ion-icon>
+            </div>
+
+         </div>
+    </div>
+     </div>
+  </header>
+
+
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="./gallery/image1.jpg" alt="">
+    </div>
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="./gallery/image2.jpg" alt="">
+    </div>
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="./gallery/image3.jpg" alt="">
+    </div>
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="./gallery/image4.jpg" alt="">
+    </div>
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="./gallery/image5.jpg" alt="">
+    </div>
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="./gallery/image6.jpg" alt="">
+    </div>
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="./gallery/image7.jpg" alt="">
+    </div>
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="./gallery/image8.jpg" alt="">
+    </div>
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="./gallery/image9.jpg" alt="">
+    </div>
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="./gallery/image10.jpg" alt="">
+    </div>
+    <div>
+        <img class="h-auto max-w-full rounded-base" src="https://flowbite.s3.amazonaws.com/docs/gallery/square/image-11.jpg" alt="">
+    </div>
+</div>
+
+   <script>
+        let lightIcon = document.getElementById('light')
+        let darkIcon = document.getElementById('dark')
+        changeTheme(localStorage.theme)
+        function changeTheme(theme){
+            if(theme === "light"){
+                document.documentElement.classList.remove('dark')//remove dark class from html
+                lightIcon.classList.add('hidden')//Hides the sun icon because you’re already in light mode
+                darkIcon.classList.remove('hidden')//Shows moon icon so user can switch to dark mode
+            }else if(theme === 'dark'){
+                document.documentElement.classList.add('dark')
+                lightIcon.classList.remove('hidden')//Show sun icon to switch back to light mode
+                darkIcon.classList.add('hidden')//hide moon icon because dark mide us already active
+            }
+            localStorage.setItem('theme', theme)
+        }
+   </script>
+</body>
+</html>
